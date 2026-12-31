@@ -1,32 +1,23 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/juju35/ha-sourdough-card/main/images/icon.svg" alt="Sourdough Card" width="128" height="128">
-</p>
+# ha-sourdough-card
+
+<!-- ha-marketplace:exclude-start -->
+[![Marketplace](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
+[![HACS Validation](https://github.com/juju35/ha-sourdough-card/actions/workflows/hacs.yml/badge.svg)](https://github.com/juju35/ha-sourdough-card/actions/workflows/hacs.yml)
+[![Validate](https://github.com/juju35/ha-sourdough-card/actions/workflows/validate.yml/badge.svg)](https://github.com/juju35/ha-sourdough-card/actions/workflows/validate.yml)
+[![Lint](https://github.com/juju35/ha-sourdough-card/actions/workflows/lint.yml/badge.svg)](https://github.com/juju35/ha-sourdough-card/actions/workflows/lint.yml)
+[![Release](https://img.shields.io/github/v/release/juju35/ha-sourdough-card)](https://github.com/juju35/ha-sourdough-card/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/juju35/ha-sourdough-card/blob/main/LICENSE)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/julienstep9)
+<!-- ha-marketplace:exclude-end -->
+
+<p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-sourdough-card/main/images/icon.svg" alt="Sourdough Card" width="120"></p>
 
 <p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-sourdough-card">star on GitHub ⭐</a><br>
 <a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
 
-<h1 align="center">Sourdough Card</h1>
+Lovelace card for a sourdough starter in Home Assistant: feeds, rise in the jar and time to peak across batches.
 
-<p align="center">
-  Lovelace card for a sourdough starter in Home Assistant: feeds, rise in the jar and time to peak across batches.
-</p>
-
-<p align="center">
-  <a href="https://github.com/juju35/ha-sourdough-card/releases"><img src="https://img.shields.io/github/v/release/juju35/ha-sourdough-card?style=flat-square" alt="Release"></a>
-  <a href="https://github.com/juju35/ha-sourdough-card/blob/main/LICENSE"><img src="https://img.shields.io/github/license/juju35/ha-sourdough-card?style=flat-square" alt="License"></a>
-  <a href="https://github.com/juju35/ha-sourdough-card/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/juju35/ha-sourdough-card/validate.yml?branch=main&label=validate&style=flat-square" alt="Validate"></a>
-  <a href="https://github.com/juju35/ha-sourdough-card/actions/workflows/hacs.yml"><img src="https://img.shields.io/github/actions/workflow/status/juju35/ha-sourdough-card/hacs.yml?branch=main&label=Marketplace&style=flat-square" alt="Marketplace"></a>
-  <a href="https://buymeacoffee.com/julienstep9"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=flat-square&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me a Coffee"></a>
-</p>
-
-<p align="center">
-  <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-sourdough-card&category=plugin"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open in Marketplace"></a>
-</p>
-
-| Card | Type | What it shows |
-|---|---|---|
-| Sourdough | `custom:sourdough-card` | Full starter card with 3 layouts (`jar`, `bench`, `journal`), rise factor, time to peak and batch history |
-| Sourdough Mini | `custom:sourdough-mini-card` | Compact 90 px illustrated header with status pill and detail button to open the full card |
+[![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-sourdough-card&category=plugin)
 
 ## Features
 
@@ -147,14 +138,14 @@ The card follows the language of Home Assistant across 22 languages (English is 
 
 | Language | Code |
 |---|---|
-| French | `fr` |
+| Français | `fr` |
 | English | `en` |
-| German | `de` |
-| Spanish | `es` |
-| Italian | `it` |
-| Dutch | `nl` |
-| Portuguese | `pt` |
-| Polish | `pl` |
+| Deutsch | `de` |
+| Español | `es` |
+| Italiano | `it` |
+| Nederlands | `nl` |
+| Português (Portugal) | `pt` |
+| Polski | `pl` |
 | Serbian (Cyrillic) | `sr` |
 | Serbian (Latin) | `sr-Latn` |
 | Romanian | `ro` |
