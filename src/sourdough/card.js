@@ -37,8 +37,7 @@ export class SourdoughCard extends HTMLElement {
     this._openFolds = new Set();
     this.open = false;
     this._onOutside = (ev) => {
-      if ((this.open || this._openFolds.size) && !ev.composedPath().includes(this)) {
-        this.open = false;
+      if (this._openFolds.size && !ev.composedPath().includes(this)) {
         this._openFolds.clear();
         this._render();
       }
