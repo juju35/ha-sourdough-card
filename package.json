@@ -1,0 +1,31 @@
+{
+  "name": "ha-sourdough-card",
+  "version": "1.0.0",
+  "description": "Lovelace card for a sourdough starter in Home Assistant: feeds, rise in the jar and time to peak across batches",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/juju35/ha-sourdough-card.git"
+  },
+  "bugs": {
+    "url": "https://github.com/juju35/ha-sourdough-card/issues"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/minify.mjs",
+    "check": "npm run build && node --check dist/sourdough-card.js",
+    "test": "node --test test/*.test.mjs",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=\"report/assembled-*.mjs\" test/*.test.mjs",
+    "screenshots": "npm run build && node scripts/screenshots.mjs",
+    "pretest": "npm run build",
+    "precoverage": "npm run build"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@mdi/js": "^7.4.47",
+    "acorn": "^8.19.2",
+    "css-tree": "^3.2.1",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1"
+  }
+}
