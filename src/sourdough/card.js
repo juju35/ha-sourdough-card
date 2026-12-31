@@ -47,12 +47,34 @@ export class SourdoughCard extends HTMLElement {
   setConfig(config) {
     this._config = normalizeConfig(config);
     this._content = null;
+    this._hassSig = null;
+    this._starterIds = null;
     if (this._config.zoom === false) this.open = false;
     this._render();
   }
 
+  _starterSources(h) {
+    const cfg = this._config;
+    if (Array.isArray(cfg.starters) && cfg.starters.length) {
+      return cfg.starters.flatMap((s) => (s ? [s.rise_entity, s.temperature_entity].filter(Boolean) : []));
+    }
+    if (Array.isArray(cfg.entities) && cfg.entities.length) return cfg.entities;
+    const now = Date.now();
+    if (!this._starterIds || this._starterReg !== h?.entities || now - this._starterAt >= 5000) {
+      this._starterReg = h?.entities;
+      this._starterAt = now;
+      this._starterIds = Object.keys(h?.states || {}).filter((id) => /(sourdough|starter|levain|ferment|dough|pate)/i.test(id));
+    }
+    return this._starterIds;
+  }
+
   set hass(hass) {
     this._hass = hass;
+    if (!this._config) return;
+    const ids = this._starterSources(hass);
+    const sig = [hass?.language, Boolean(hass?.themes?.darkMode), ...ids.map((id) => hass?.states?.[id])];
+    if (this._hassSig && sig.length === this._hassSig.length && sig.every((v, i) => v === this._hassSig[i])) return;
+    this._hassSig = sig;
     this._render();
   }
 
