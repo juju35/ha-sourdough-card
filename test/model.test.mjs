@@ -40,3 +40,15 @@ test("starterSummary and normalizeConfig defaults", () => {
   assert.equal(cfg.layout, "jar");
   assert.equal(cfg.target_rise, 3.0);
 });
+
+test("the age follows the last feeding, and a car battery is not a starter", () => {
+  const hass = {
+    states: {
+      "input_datetime.fed": { state: "x", attributes: { timestamp: Date.now() / 1000 - 3 * 3600 } },
+      "sensor.levain_rise": { state: "2.1", attributes: {} },
+      "sensor.b": { state: "12.6", attributes: { friendly_name: "Car starter battery", device_class: "voltage" } },
+    },
+  };
+  assert.deepEqual(discoverStarters(hass, {}).map((s) => [s.rise, s.elapsedMinutes, s.ratio, s.batches.length]), [[2.1, null, "", 0]]);
+  assert.equal(discoverStarters(hass, { starters: [{ name: "A", fed_entity: "input_datetime.fed" }] })[0].elapsedMinutes, 180);
+});
