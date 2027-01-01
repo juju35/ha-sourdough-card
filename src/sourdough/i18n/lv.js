@@ -12,7 +12,6 @@ export default {
   avg: "Vid.",
   ratio: "Attiecība",
   rise_curve: "Pieauguma līkne",
-  current_vs_prev: "Pašreiz. vs iepr.",
   mark_rise: "Atzīmēt līmeni:",
   feed: "Pabarot",
   fed_ago: "Pabarots pirms {time}",

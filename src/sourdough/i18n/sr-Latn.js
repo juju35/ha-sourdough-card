@@ -12,7 +12,6 @@ export default {
   avg: "Pros.",
   ratio: "Odnos",
   rise_curve: "Kriva rasta",
-  current_vs_prev: "Trenutno vs preth.",
   mark_rise: "Označi visinu:",
   feed: "Prihrani",
   fed_ago: "Prihranjeno pre {time}",

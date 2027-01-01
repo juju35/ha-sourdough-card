@@ -12,7 +12,6 @@ export default {
   avg: "Śr.",
   ratio: "Proporcja",
   rise_curve: "Krzywa wzrostu",
-  current_vs_prev: "Obecny vs poprz.",
   mark_rise: "Zaznacz wysokość:",
   feed: "Dokarm",
   fed_ago: "Dokarmiony {time} temu",

@@ -12,7 +12,6 @@ export default {
   avg: "Med.",
   ratio: "Raport",
   rise_curve: "Curba de creștere",
-  current_vs_prev: "Actual vs ant.",
   mark_rise: "Marchează nivelul:",
   feed: "Hrănește",
   fed_ago: "Hrănită acum {time}",

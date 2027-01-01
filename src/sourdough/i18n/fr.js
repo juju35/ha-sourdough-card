@@ -12,7 +12,6 @@ export default {
   avg: "Moy.",
   ratio: "Ratio",
   rise_curve: "Courbe de pousse",
-  current_vs_prev: "Actuel vs préc.",
   mark_rise: "Marquer la hauteur :",
   feed: "Rafraîchir",
   fed_ago: "Rafraîchi il y a {time}",

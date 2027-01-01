@@ -12,7 +12,6 @@ export default {
   avg: "Prom.",
   ratio: "Proporción",
   rise_curve: "Curva de subida",
-  current_vs_prev: "Actual vs ant.",
   mark_rise: "Marcar altura:",
   feed: "Refrescar",
   fed_ago: "Refrescada hace {time}",

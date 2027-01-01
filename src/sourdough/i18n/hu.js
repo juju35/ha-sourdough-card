@@ -12,7 +12,6 @@ export default {
   avg: "Átl.",
   ratio: "Arány",
   rise_curve: "Kelési görbe",
-  current_vs_prev: "Aktuális vs előző",
   mark_rise: "Szint jelölése:",
   feed: "Etetés",
   fed_ago: "{time} ezelőtt etetve",

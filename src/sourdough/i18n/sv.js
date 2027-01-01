@@ -12,7 +12,6 @@ export default {
   avg: "Snitt",
   ratio: "Proportion",
   rise_curve: "Jäskurva",
-  current_vs_prev: "Nuvarande vs föreg.",
   mark_rise: "Markera höjd:",
   feed: "Mata",
   fed_ago: "Matad för {time} sedan",

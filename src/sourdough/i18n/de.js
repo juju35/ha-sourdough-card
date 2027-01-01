@@ -12,7 +12,6 @@ export default {
   avg: "Durchschn.",
   ratio: "Verhältnis",
   rise_curve: "Gärkurve",
-  current_vs_prev: "Aktuell vs. vorh.",
   mark_rise: "Höhe markieren:",
   feed: "Füttern",
   fed_ago: "Vor {time} gefüttert",

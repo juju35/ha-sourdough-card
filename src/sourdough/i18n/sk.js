@@ -12,7 +12,6 @@ export default {
   avg: "Priem.",
   ratio: "Pomer",
   rise_curve: "Krivka kysnutia",
-  current_vs_prev: "Aktuálne vs predch.",
   mark_rise: "Označiť výšku:",
   feed: "Prikŕmiť",
   fed_ago: "Prikŕmený pred {time}",

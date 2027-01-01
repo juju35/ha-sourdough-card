@@ -12,7 +12,6 @@ export default {
   avg: "Сред.",
   ratio: "Съотношение",
   rise_curve: "Крива на подема",
-  current_vs_prev: "Текуща vs предх.",
   mark_rise: "Отбележи височина:",
   feed: "Захрани",
   fed_ago: "Захранен преди {time}",

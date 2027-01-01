@@ -12,7 +12,6 @@ export default {
   avg: "Gns.",
   ratio: "Forhold",
   rise_curve: "Hævekurve",
-  current_vs_prev: "Aktuel vs forr.",
   mark_rise: "Marker højde:",
   feed: "Fodr",
   fed_ago: "Fodret for {time} siden",

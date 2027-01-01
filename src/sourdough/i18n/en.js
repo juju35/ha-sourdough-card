@@ -12,7 +12,6 @@ export default {
   avg: "Avg.",
   ratio: "Ratio",
   rise_curve: "Rise curve",
-  current_vs_prev: "Current vs prev.",
   mark_rise: "Mark rise:",
   feed: "Feed",
   fed_ago: "Fed {time} ago",

@@ -12,7 +12,6 @@ export default {
   avg: "Povpr.",
   ratio: "Razmerje",
   rise_curve: "Krivulja rasti",
-  current_vs_prev: "Trenutno vs prej.",
   mark_rise: "Označi višino:",
   feed: "Nahrani",
   fed_ago: "Nahranjeno pred {time}",

@@ -12,7 +12,6 @@ export default {
   avg: "Gem.",
   ratio: "Verhouding",
   rise_curve: "Rijscurve",
-  current_vs_prev: "Huidig vs vor.",
   mark_rise: "Hoogte markeren:",
   feed: "Voeden",
   fed_ago: "{time} geleden gevoed",

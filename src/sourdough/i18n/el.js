@@ -12,7 +12,6 @@ export default {
   avg: "Μ.ό.",
   ratio: "Αναλογία",
   rise_curve: "Καμπύλη ανόδου",
-  current_vs_prev: "Τρέχουσα vs προηγ.",
   mark_rise: "Σήμανση ύψους:",
   feed: "Τάισμα",
   fed_ago: "Ταΐστηκε πριν {time}",

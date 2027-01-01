@@ -12,7 +12,6 @@ export default {
   avg: "Серед.",
   ratio: "Пропорція",
   rise_curve: "Крива підйому",
-  current_vs_prev: "Поточний vs попер.",
   mark_rise: "Позначити рівень:",
   feed: "Підгодувати",
   fed_ago: "Підгодівля {time} тому",

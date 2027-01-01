@@ -12,7 +12,6 @@ export default {
   avg: "Media",
   ratio: "Rapporto",
   rise_curve: "Curva di crescita",
-  current_vs_prev: "Attuale vs prec.",
   mark_rise: "Segna altezza:",
   feed: "Rinfresca",
   fed_ago: "Rinfrescato {time} fa",

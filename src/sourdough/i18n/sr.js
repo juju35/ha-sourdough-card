@@ -12,7 +12,6 @@ export default {
   avg: "Прос.",
   ratio: "Однос",
   rise_curve: "Крива раста",
-  current_vs_prev: "Тренутно vs претх.",
   mark_rise: "Означи висину:",
   feed: "Прихрани",
   fed_ago: "Прихрањено пре {time}",

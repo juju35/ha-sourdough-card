@@ -12,7 +12,6 @@ export default {
   avg: "Сред.",
   ratio: "Пропорция",
   rise_curve: "Кривая подъёма",
-  current_vs_prev: "Текущий vs пред.",
   mark_rise: "Отметить уровень:",
   feed: "Покормить",
   fed_ago: "Подкормка {time} назад",

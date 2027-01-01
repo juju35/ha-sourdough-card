@@ -12,7 +12,6 @@ export default {
   avg: "Prům.",
   ratio: "Poměr",
   rise_curve: "Křivka kynutí",
-  current_vs_prev: "Aktuální vs předch.",
   mark_rise: "Označit výšku:",
   feed: "Dokrmit",
   fed_ago: "Dokrmeno před {time}",
