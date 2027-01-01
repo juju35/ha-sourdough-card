@@ -161,17 +161,16 @@ export class SourdoughCard extends CardBase {
       : this._t("empty");
     const pillTxt = primary && summary.tone === "ready" ? `${this._t(summary.statusKey)} ${this._rise(primary.rise)}` : this._t(summary.statusKey);
 
-    const header = `<header class="banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"} tone-${summary.tone}">
-      ${cfg.illustration ? `${sourdoughScene({ layout: cfg.layout, night, rise: primary?.rise ?? 1, tone: summary.tone, animate: this._animate, uid: this._uid })}<div class="scrim"></div>` : ""}
-      <div class="head">
+    const look = `banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"} tone-${summary.tone}`;
+    const art = cfg.illustration ? `${sourdoughScene({ layout: cfg.layout, night, rise: primary?.rise ?? 1, tone: summary.tone, animate: this._animate, uid: this._uid })}<div class="scrim"></div>` : "";
+    const head = `<div class="head">
         <div class="badge">${svgPath(SOURDOUGH_ICONS.jar)}</div>
         <div class="titles">
           <div class="trow"><span class="name">${esc(title)}</span><span class="pill"><span class="dot"></span>${esc(pillTxt)}</span></div>
           <div class="sub">${esc(sub)}</div>
         </div>
       </div>
-      ${this.mini && cfg.zoom ? zoomButton(this.open, (k) => this._t(k)) : ""}
-    </header>`;
+      ${this.mini && cfg.zoom ? zoomButton(this.open, (k) => this._t(k)) : ""}`;
 
     let body = "";
     if (!this.mini || this.open) {
@@ -185,6 +184,6 @@ export class SourdoughCard extends CardBase {
     }
 
     const cls = `${dark ? "dark" : ""} tone-${summary.tone}`.trim();
-    this._fill(cls, `${header}${body}`);
+    this._fill(cls, { look, art, head, body });
   }
 }
