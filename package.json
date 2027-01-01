@@ -1,6 +1,6 @@
 {
   "name": "ha-sourdough-card",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Lovelace card for a sourdough starter in Home Assistant: feeds, rise in the jar and time to peak across batches",
   "repository": {
     "type": "git",

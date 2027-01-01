@@ -133,7 +133,7 @@ starters:
 | `feed_interval_hours` | both | `12` | Hours after which a starter has to be fed |
 | `show_curve` | both | `true` | The curve of the rise |
 | `show_history` | both | `true` | The past batches |
-| `animations` | both | `true` | The bubbles of the jar |
+| `animations` | both | `true` | The bubbles of the jar. `false` stops everything that moves in this card, its transitions too |
 | `starters` | both | Auto | **YAML only.** The starters (see below) |
 | `entities` | both | Auto | **YAML only.** The only entities to look at, when the ones found are not the right ones. Not used with `starters` |
 | `illustration` | both | `true` | The illustrated header; `false` for a classic header with a round icon |
