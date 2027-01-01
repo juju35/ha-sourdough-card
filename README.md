@@ -19,27 +19,44 @@ Lovelace card for a sourdough starter in Home Assistant: feeds, rise in the jar 
 
 [![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-sourdough-card&category=plugin)
 
+| Card | Type | What it shows |
+|---|---|---|
+| Sourdough | `custom:sourdough-card` | The illustrated header, then one of three layouts: `jar`, `bench`, `journal` |
+| Sourdough Mini | `custom:sourdough-mini-card` | The header alone; a button unfolds the full card |
+
 ## Features
 
-### Jar & rise (`layout: jar`)
-- **Illustrated jar header**: graduated jar with live starter height, rising bubbles and rubber band mark on a wooden counter.
-- **Rise & peak metrics**: current rise factor (`×2.8`), time to peak against average, feeding ratio and quick rise/feed buttons.
+- **The starter that needs a look comes first**: to feed, at its peak, rising, then in the fridge
+- **Fed in one tap**, written in a date helper, and the rise noted by hand when there is no sensor
+- **Real readings only**: the curve is the history of your sensor; without one, no curve is drawn
+- Visual editor for both cards
+- Light and dark themes, `prefers-reduced-motion` honoured (everything stays still)
+- 22 languages, those of Home Assistant; English is used for the others
+- No external dependency: the scenes and the icons are drawn in SVG
 
-### Baker's bench (`layout: bench`)
-- **Illustrated bench header**: two starter jars and proofing banneton on a stone baker's bench.
-- **Multi-starter grid**: calm tiles for each starter (wheat, rye, stiff starter) plus recent peak timings.
+### Sourdough
 
-### Baker's journal (`layout: journal`)
-- **Illustrated loaf header**: scored sourdough boule and starter jar on an oak table.
-- **Feed stages & comparison**: stage progress (`Fed` → `Rising` → `Peak` → `Falling`) with foldable peak comparison across batches.
+- **Jar and rise (`jar`)**: Rise, time to peak and ratio of the starter that needs a look, with the curve of its rise since it was fed.
+- **Baker's bench (`bench`)**: Every starter side by side, with its stage, its temperature and the time since it was fed.
+- **Baker's journal (`journal`)**: The four stages from fed to falling, and the past batches compared.
 
-### Mini card (`custom:sourdough-mini-card`)
-- Compact 90 px illustrated banner stopping on the ground bar, with a top-right detail button (`mdi:arrow-expand` / `mdi:arrow-collapse`) to toggle the full card.
+### Sourdough Mini
+
+- The same header, alone, 90 px high
+- A detail button that unfolds the full card, and folds it back
+
+## Supported integrations
+
+| Integration | What the cards read |
+|---|---|
+| [Date and time helper](https://www.home-assistant.io/integrations/input_datetime/) or any `timestamp` sensor | When the starter was last fed; a helper is written by the **Feed** button |
+| [Number helper](https://www.home-assistant.io/integrations/input_number/) (`input_number`) or `number`, or any sensor of the height | Rise of the starter; a helper is written by the **×1.5**, **×2** and **×3** buttons |
+| Any temperature sensor | Temperature of the jar, in its own unit |
 
 ## Prerequisites
 
-- Home Assistant `2024.8.0` or newer.
-- Starter sensors (`sourdough`, `starter`, `levain`) or explicit `starters` entries in YAML.
+- Home Assistant 2024.8.0 or newer.
+- No sensor is required: a starter can be written by hand, or followed with two helpers (a date and time, and a number from 1 to 6).
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
@@ -69,68 +86,117 @@ Or manually:
 
 ### Visual editor
 
-Both `custom:sourdough-card` and `custom:sourdough-mini-card` include a full visual editor. Lists (`entities`, `starters`) are configured in YAML only.
+Both cards have a visual editor. The options marked **YAML only** below are written in the code editor.
 
-### YAML example
+### Minimal
+
+```yaml
+type: custom:sourdough-card
+```
+
+### Full example
 
 ```yaml
 type: custom:sourdough-card
 layout: jar
-target_rise: 2.5
-feed_interval_hours: 12
 starters:
-  - name: Wheat Starter T65
+  - name: Wheat Starter
     flour: T65
     ratio: "1:2:2"
-    rise_entity: sensor.sourdough_rise
-    temperature_entity: sensor.sourdough_temperature
+    fed_entity: input_datetime.wheat_starter_fed
+    rise_entity: input_number.wheat_starter_rise
+    temperature_entity: sensor.wheat_starter_temperature
+    batches:
+      - label: Saturday loaf
+        peak_minutes: 255
+        rise: 2.7
+      - label: Pizza dough
+        peak_minutes: 285
+        rise: 2.5
+  - name: Rye Starter
+    flour: T130
+    ratio: "1:3:3"
+    rise: 1.9
+    temperature: 23.5
+    elapsed_minutes: 160
 ```
 
-### Options
+### Options reference
 
-| Option | Type | Default | Editor | Description |
-|---|---|---|---|---|
-| `title` | string | Auto | both | Custom header title |
-| `layout` | string | `jar` | both | Card layout: `jar`, `bench` or `journal` |
-| `illustration` | boolean | `true` | both | Show the 90 px illustrated header |
-| `illustration_theme` | string | `auto` | both | `auto` (follows HA theme), `day` or `night` |
-| `animations` | boolean | `true` | both | Enable rising bubble animations |
-| `show_curve` | boolean | `true` | both | Show the rise curve |
-| `show_history` | boolean | `true` | both | Show peak history comparison |
-| `target_rise` | number | `2.5` | both | Target rise factor |
-| `feed_interval_hours` | number | `12` | both | Hours before feed reminder alert |
-| `zoom` | boolean | `true` | mini | Show the detail button on `custom:sourdough-mini-card` |
-| `entities` | list | Auto | YAML only | Explicit sensor entity IDs |
-| `starters` | list | — | YAML only | Explicit starter definitions |
+| Option | Card | Default | Description |
+|---|---|---|---|
+| `title` | both | `Sourdough` | Title of the card |
+| `layout` | both | `jar` | `jar`, `bench` or `journal` |
+| `target_rise` | both | `2.5` | Rise that counts as the peak |
+| `feed_interval_hours` | both | `12` | Hours after which a starter has to be fed |
+| `show_curve` | both | `true` | The curve of the rise |
+| `show_history` | both | `true` | The past batches |
+| `animations` | both | `true` | The bubbles of the jar |
+| `starters` | both | Auto | **YAML only.** The starters (see below) |
+| `entities` | both | Auto | **YAML only.** The only entities to look at, when the ones found are not the right ones. Not used with `starters` |
+| `illustration` | both | `true` | The illustrated header; `false` for a classic header with a round icon |
+| `illustration_theme` | both | `auto` | `auto` (night with a dark theme, day with a light theme), `day` or `night` |
+| `zoom` | mini | `true` | Detail button at the top right: unfolds the full card and back (`false` removes it) |
+
+### Keys of a starter (`starters`)
+
+| Key | Default | Description |
+|---|---|---|
+| `name` | — | Name |
+| `flour`, `ratio` | — | Shown as written |
+| `fed_entity` | — | When it was last fed: `input_datetime` or a `timestamp` sensor |
+| `rise_entity` | — | Its rise, from 1 to 6; or its height, with an `initial_height` attribute on the sensor |
+| `temperature_entity` | — | Its temperature |
+| `target_rise` | that of the card | Rise at its peak |
+| `stage` | Auto | `fed`, `rising`, `peak`, `falling` or `fridge`; a starter in the fridge is never due |
+| `peak_minutes` | average of the batches | Time to peak |
+| `batches` | — | Past batches: `label`, `peak_minutes` and `rise` |
+| `elapsed_minutes`, `rise`, `temperature` | — | Values written by hand, without an entity |
 
 ## Screenshots
 
+### Animations
+
 | Light | Dark |
 |---|---|
-| <img src="screenshots/jar.png" alt="Jar layout (light)" width="380"> | <img src="screenshots/jar-dark.png" alt="Jar layout (dark)" width="380"> |
-| <img src="screenshots/bench.png" alt="Bench layout (light)" width="380"> | <img src="screenshots/bench-dark.png" alt="Bench layout (dark)" width="380"> |
-| <img src="screenshots/journal.png" alt="Journal layout (light)" width="380"> | <img src="screenshots/journal-dark.png" alt="Journal layout (dark)" width="380"> |
-| <img src="screenshots/mini.png" alt="Mini card (light)" width="380"> | <img src="screenshots/mini-dark.png" alt="Mini card (dark)" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-sourdough-card/main/screenshots/animation.gif" alt="Sourdough, animated, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-sourdough-card/main/screenshots/animation-dark.gif" alt="Sourdough, animated, dark" width="380"> |
+
+### Sourdough
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-sourdough-card/main/screenshots/jar.png" alt="Sourdough, jar and rise, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-sourdough-card/main/screenshots/jar-dark.png" alt="Sourdough, jar and rise, dark" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-sourdough-card/main/screenshots/bench.png" alt="Sourdough, baker's bench, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-sourdough-card/main/screenshots/bench-dark.png" alt="Sourdough, baker's bench, dark" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-sourdough-card/main/screenshots/journal.png" alt="Sourdough, baker's journal, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-sourdough-card/main/screenshots/journal-dark.png" alt="Sourdough, baker's journal, dark" width="380"> |
+
+### Sourdough Mini
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-sourdough-card/main/screenshots/mini.png" alt="Sourdough Mini, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-sourdough-card/main/screenshots/mini-dark.png" alt="Sourdough Mini, dark" width="380"> |
 
 ## How it works
 
-The card discovers starter height/rise and temperature sensors automatically while skipping hidden, config and diagnostic entities. Rise factors, time-to-peak averages and feed reminders are computed locally and rendered across the 3 layouts with day/night illustrated headers.
+Without `starters`, the entities whose name holds « sourdough » or « levain » are gathered by device, or by the start of their name. The curve is read from the history of Home Assistant, at most every 10 minutes and only while the card is on the screen.
+
+The card is redrawn only when something it shows has changed: the other updates of Home Assistant cost nothing, and the page never scrolls by itself.
 
 ## Development
 
 ```bash
-npm install
+npm ci
+npm run build
 npm run check
 npm test
 ```
 
-Frontend modules live in `src/sourdough/`, assembled by `scripts/bundle.mjs`, split by language via `scripts/i18n-split.mjs` and minified with `scripts/minify.mjs` (`esbuild`).
+The screenshots are rendered by the **Screenshots** workflow (`npm run screenshots`): do not commit them by hand.
 
 ### Releasing
 
-1. Update the version in `package.json`, run `npm install` and add the `## X.Y.Z - YYYY-MM-DD` section to `CHANGELOG.md`.
-2. Merge the bump PR into `main`.
-3. Run the **Release** workflow manually (`Actions → Release → Run workflow`).
+1. Bump `version` in `package.json` and run `npm install` for `package-lock.json`
+2. Add a `## <version> - <date>` section at the top of [CHANGELOG.md](https://github.com/juju35/ha-sourdough-card/blob/main/CHANGELOG.md)
+3. Merge to `main`, then run the **Release** workflow by hand (`gh workflow run release.yml`)
 
 ## Translations
 
