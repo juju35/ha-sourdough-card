@@ -162,7 +162,7 @@ export class SourdoughCard extends CardBase {
     const pillTxt = primary && summary.tone === "ready" ? `${this._t(summary.statusKey)} ${this._rise(primary.rise)}` : this._t(summary.statusKey);
 
     const look = `banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"} tone-${summary.tone}`;
-    const art = cfg.illustration ? `${sourdoughScene({ layout: cfg.layout, night, rise: primary?.rise ?? 1, tone: summary.tone, animate: this._animate, uid: this._uid })}<div class="scrim"></div>` : "";
+    const art = cfg.illustration ? `${sourdoughScene({ night, uid: this._uid, rise: primary?.rise ?? 1, active: ["fermenting", "ready"].includes(summary.tone), animate: this._animate })}<div class="scrim"></div>` : "";
     const head = `<div class="head">
         <div class="badge">${svgPath(SOURDOUGH_ICONS.jar)}</div>
         <div class="titles">

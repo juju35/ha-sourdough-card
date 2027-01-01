@@ -35,17 +35,25 @@ test("charter: no filled buttons, 10 px tiles, 90 px banner, 40 px badge", () =>
   assert.ok(buttonTransparent && hoverTintOk && tileRadiusOk && bannerHeightOk && badgeSizeOk);
 });
 
-test("scenes render for all 3 layouts in day and night without round halos", () => {
-  for (const layout of ["jar", "bench", "journal"]) {
-    for (const night of [false, true]) {
-      const svg = sourdoughScene({ layout, night, rise: 2.5, tone: "ready", animate: true, uid: "t1" });
-      assert.ok(svg.includes('viewBox="0 0 520 90"'));
-      assert.ok(!svg.includes("radialGradient"));
-    }
+test("the scene is drawn by day and by night, without round halos, and with ids of its own", () => {
+  for (const night of [false, true]) {
+    const state = { night, rise: 2.5, active: true, animate: true };
+    const svg = sourdoughScene({ ...state, uid: "t1" });
+    assert.ok(svg.includes('viewBox="0 0 520 90"') && svg.includes('id="t1sky"'));
+    assert.ok(!svg.includes("radialGradient"));
+    assert.ok(!/undefined|NaN|@/.test(svg));
+    assert.ok(!sourdoughScene({ ...state, uid: "t2" }).includes('"t1'));
   }
+});
+
+test("the scene follows what the card knows", () => {
+  const scene = (state) => sourdoughScene({ night: false, uid: "t1", rise: 2, active: true, animate: true, ...state });
+  assert.notEqual(scene(), scene({ rise: 2.8 }));
+  assert.equal(scene({ rise: 4 }), scene({ rise: 6 }), "the starter never leaves its jar");
+  assert.ok(scene().includes("<animate") && !scene({ active: false }).includes("<animate") && !scene({ animate: false }).includes("<animate"));
 });
 
 test("the ground bar keeps one plain colour: the veil behind the title stops above it", () => {
   const veil = mod.SOURDOUGH_CSS.match(/\.banner \.scrim \{([^}]*)\}/)[1];
-  assert.match(veil, /inset: 0 0 max\(8px, 1\.539cqw\)/);
+  assert.match(veil, /inset: 0 0 8px;/);
 });

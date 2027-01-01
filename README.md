@@ -32,6 +32,7 @@ Lovelace card for a sourdough starter in Home Assistant: feeds, rise in the jar 
 - Visual editor for both cards
 - Light and dark themes, `prefers-reduced-motion` honoured (everything stays still)
 - 22 languages, those of Home Assistant; English is used for the others
+- **A header that follows the starter**: it rises in its jar from the red band that marks its start, and bubbles while it works
 - No external dependency: the scenes and the icons are drawn in SVG
 
 ### Sourdough

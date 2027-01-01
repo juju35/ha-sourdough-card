@@ -9,3 +9,4 @@
 - **Fed in one tap**, written in a date helper, and the rise noted by hand when there is no sensor.
 - **Real readings only**: the curve is the history of your sensor; without one, no curve is drawn.
 - **Visual editor** for both cards, light and dark themes, 22 languages.
+- **A header that follows the starter**: it rises in its jar from the red band that marks its start, and bubbles while it works.
