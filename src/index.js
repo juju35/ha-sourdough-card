@@ -1,0 +1,12 @@
+import "./card-picker.js";
+import "./sourdough/i18n/strings.js";
+import "./sourdough/base.js";
+import "./sourdough/history.js";
+import "./sourdough/model.js";
+import "./sourdough/styles.js";
+import "./sourdough/scene-kit.js";
+import "./sourdough/scene.js";
+import "./sourdough/card.js";
+import "./sourdough/mini.js";
+import "./sourdough/editor.js";
+import "./sourdough/register.js";
