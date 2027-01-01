@@ -24,8 +24,9 @@ ha-card { display: block; overflow: hidden; position: relative; container: sdcar
 
 .banner { position: relative; height: 90px; overflow: hidden; display: flex; align-items: center; padding: 0 12px; gap: 10px; }
 .banner .scene { position: absolute; inset: 0; width: 100%; height: 90px; display: block; pointer-events: none; }
+/* It stops above the ground bar, which keeps one plain colour: 8 px, and more once the scene is enlarged (over 520 px). */
 .banner .scrim {
-  position: absolute; inset: 0; pointer-events: none;
+  position: absolute; inset: 0 0 max(8px, 1.539cqw); pointer-events: none;
   background: linear-gradient(90deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.76) 44%, rgba(255,255,255,0) 68%);
 }
 .banner.night .scrim {

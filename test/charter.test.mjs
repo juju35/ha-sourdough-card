@@ -44,3 +44,8 @@ test("scenes render for all 3 layouts in day and night without round halos", () 
     }
   }
 });
+
+test("the ground bar keeps one plain colour: the veil behind the title stops above it", () => {
+  const veil = mod.SOURDOUGH_CSS.match(/\.banner \.scrim \{([^}]*)\}/)[1];
+  assert.match(veil, /inset: 0 0 max\(8px, 1\.539cqw\)/);
+});

@@ -25,7 +25,7 @@ export function sourdoughScene({ layout, night, rise = 2, tone, animate, uid }) 
       : "";
 
   if (layout === "bench") {
-    return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
       <defs>
         <pattern id="${id("st")}" width="24" height="8" patternUnits="userSpaceOnUse">
           <rect width="24" height="8" fill="${night ? "#232a34" : "#d5dce3"}"/>
@@ -53,7 +53,7 @@ export function sourdoughScene({ layout, night, rise = 2, tone, animate, uid }) 
   }
 
   if (layout === "journal") {
-    return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
       <defs>
         <pattern id="${id("ok")}" width="48" height="8" patternUnits="userSpaceOnUse">
           <rect width="48" height="8" fill="${night ? "#4f3722" : "#a87948"}"/>
@@ -77,7 +77,7 @@ export function sourdoughScene({ layout, night, rise = 2, tone, animate, uid }) 
     </svg>`;
   }
 
-  return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+  return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
     <defs>
       <pattern id="${id("wd")}" width="52" height="8" patternUnits="userSpaceOnUse">
         <rect width="52" height="8" fill="${night ? "#4f3722" : "#b98b5b"}"/>
