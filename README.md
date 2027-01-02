@@ -146,7 +146,7 @@ starters:
 |---|---|---|
 | `name` | — | Name |
 | `flour`, `ratio` | — | Shown as written |
-| `fed_entity` | — | When it was last fed: `input_datetime` or a `timestamp` sensor |
+| `fed_entity` | — | When it was last fed: an `input_datetime` with both a date and a time, or a `timestamp` sensor |
 | `rise_entity` | — | Its rise, from 1 to 6; or its height, with an `initial_height` attribute on the sensor |
 | `temperature_entity` | — | Its temperature |
 | `target_rise` | that of the card | Rise at its peak |
