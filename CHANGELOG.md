@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.2 - 2027-01-02
 
 ### Fixes
 - After a change in the editor, the card no longer stays empty for a few seconds
