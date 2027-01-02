@@ -52,3 +52,16 @@ test("the age follows the last feeding, and a car battery is not a starter", () 
   assert.deepEqual(discoverStarters(hass, {}).map((s) => [s.rise, s.elapsedMinutes, s.ratio, s.batches.length]), [[2.1, null, "", 0]]);
   assert.equal(discoverStarters(hass, { starters: [{ name: "A", fed_entity: "input_datetime.fed" }] })[0].elapsedMinutes, 180);
 });
+
+test("editing the configuration invalidates discovery immediately", () => {
+  const card = Object.create(mod.SourdoughCard.prototype);
+  card._render = () => {};
+  const hass = { entities: {}, states: {} };
+  card.setConfig({});
+  card.hass = hass;
+  const before = card._watched();
+  card.setConfig({ title: "Updated" });
+  card.hass = hass;
+  assert.deepEqual(card._watched(), before);
+  assert.ok(card._foundAt > 0);
+});

@@ -57,6 +57,7 @@ export class CardBase extends HTMLElement {
     this._content = null;
     this._sig = null;
     this._found = null;
+    this._foundAt = 0;
     if (this._config.zoom === false) this.open = false;
     this._configured?.();
     this._sync?.();
