@@ -65,3 +65,16 @@ test("editing the configuration invalidates discovery immediately", () => {
   assert.deepEqual(card._watched(), before);
   assert.ok(card._foundAt > 0);
 });
+
+test("a time-only helper is not a feeding timestamp in 1970", () => {
+  const fed_entity = "input_datetime.feed";
+  const config = { starters: [{ fed_entity }] };
+  for (const helper of [
+    { state: "09:00:00", attributes: { has_date: false, timestamp: 32400 } },
+    { state: "unavailable", attributes: { timestamp: 32400 } },
+  ]) {
+    const [starter] = discoverStarters({ states: { [fed_entity]: helper } }, config);
+    assert.equal(starter.elapsedMinutes, null);
+    assert.equal(starter.canFeed, false);
+  }
+});

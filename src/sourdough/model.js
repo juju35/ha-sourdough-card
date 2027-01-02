@@ -82,7 +82,10 @@ function readRise(st) {
   return v >= 1 && v <= 6 ? v : null;
 }
 
+const available = (st) => Boolean(st && !["unknown", "unavailable"].includes(st.state));
+
 const fedAt = (st) => {
+  if (!available(st) || st.attributes?.has_date === false || st.attributes?.has_time === false) return null;
   const t = num(st?.attributes?.timestamp) != null ? st.attributes.timestamp * 1000 : Date.parse(st?.state);
   return Number.isFinite(t) ? t : null;
 };
@@ -121,8 +124,8 @@ function normalizeStarter(raw, hass, idx, config) {
     batches,
     riseEntity: raw.rise_entity || null,
     fedEntity: raw.fed_entity || null,
-    canSetRise: /^(input_number|number)\./.test(raw.rise_entity || "") && Boolean(stateOf(raw.rise_entity)),
-    canFeed: /^input_datetime\./.test(raw.fed_entity || "") && Boolean(stateOf(raw.fed_entity)),
+    canSetRise: /^(input_number|number)\./.test(raw.rise_entity || "") && available(stateOf(raw.rise_entity)),
+    canFeed: /^input_datetime\./.test(raw.fed_entity || "") && available(stateOf(raw.fed_entity)) && stateOf(raw.fed_entity).attributes?.has_date !== false && stateOf(raw.fed_entity).attributes?.has_time !== false,
   };
 }
 
