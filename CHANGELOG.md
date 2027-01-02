@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+- After a change in the editor, the card no longer stays empty for a few seconds
+- A helper without a date or without a time is no longer read as a feeding: `fed_entity` needs both
+
 ## 1.0.1 - 2027-01-01
 
 ### Fixes
